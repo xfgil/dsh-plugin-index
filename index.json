@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "title": {
+    "en": "xfgil DSH Plugins",
+    "zh": "xfgil 的 DSH 插件"
+  },
+  "description": {
+    "en": "Self-hosted DSH plugins by xfgil: on-demand proxy, loop guard, session clock, second opinion, hot reloader, link parsing.",
+    "zh": "xfgil 自用的 DSH 插件：按需代理、循环守卫、会话时钟、第二意见、热重载、链接解析。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": { "title": { "en": "Tools & Capabilities", "zh": "工具与能力" } },
+      "network": { "title": { "en": "Network", "zh": "网络" } },
+      "session": { "title": { "en": "Sessions & Messages", "zh": "会话与消息" } },
+      "dev": { "title": { "en": "Development & Runtime", "zh": "开发与运行时" } },
+      "notify": { "title": { "en": "Notifications & Integrations", "zh": "通知与集成" } }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-proxy-on-demand",
+      "title": "按需代理",
+      "description": {
+        "en": "Spawns a mihomo core only when needed and shuts it down when idle; borrows an already-running local proxy instead of competing for its port.",
+        "zh": "需要时才拉起 mihomo 内核，空闲后自动关闭；本机已有代理在跑时直接借道，不抢端口。永不改 Windows 系统代理。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-proxy-on-demand#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-proxy-on-demand" },
+      "metadata": { "category": "network", "keywords": ["proxy", "mihomo", "on-demand"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1792117279,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-proxy-on-demand",
+            "commit": "76a8a0bbbf398f8b80ff880af106ba6ae71a8006"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    },
+    {
+      "name": "dsh-loop-guard",
+      "title": "循环守卫",
+      "description": {
+        "en": "Two brakes for a stuck agent loop: detect repeated failing actions and narrate long-running work.",
+        "zh": "同一个动作反复撞墙就停下来告诉你，长任务跑久了中间说一句进展。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-loop-guard#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-loop-guard" },
+      "metadata": { "category": "tools", "keywords": ["loop", "guard", "stuck"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.2.3",
+          "publishTimestamp": 1795740097,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-loop-guard",
+            "commit": "3477ed17faa9463b1bec8cc907c1ed9c61900a66"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    },
+    {
+      "name": "dsh-session-clock",
+      "title": "会话时钟",
+      "description": {
+        "en": "Per-session clock injection with durable idle-gap tracking, a companion to the built-in dsh-time-context.",
+        "zh": "按会话授时，并给出「距上次对话过去多久」，补上宿主 dsh-time-context 的缺口。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-session-clock#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-session-clock" },
+      "metadata": { "category": "session", "keywords": ["time", "clock", "idle"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1792383733,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-session-clock",
+            "commit": "7d22e0cf49945fdc360508b31962938800f67c6d"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    },
+    {
+      "name": "dsh-second-opinion",
+      "title": "第二意见",
+      "description": {
+        "en": "Hands a stuck question to an independent advisor session and returns the plan inline as a tool result.",
+        "zh": "会话卡住时，把问题交给独立的顾问会话单独想，方案作为工具结果直接回到求助方手里。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-second-opinion#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-second-opinion" },
+      "metadata": { "category": "tools", "keywords": ["advisor", "second-opinion", "stuck"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1792117284,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-second-opinion",
+            "commit": "8674d324714a0f5125000e17e09f6a7f20492538"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    },
+    {
+      "name": "dsh-hot-reloader",
+      "title": "热重载器",
+      "description": {
+        "en": "Hot-reload DSH plugin source without restarting the harness.",
+        "zh": "改完插件源码即刻生效，无需重启 DSH，补上内置 dsh-hmr 覆盖不到的第三方插件。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-hot-reloader#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-hot-reloader" },
+      "metadata": { "category": "dev", "keywords": ["hot-reload", "hmr", "development"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1792117292,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-hot-reloader",
+            "commit": "3064f1e43676380b6b80238c6b27a3810b05f9ff"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    },
+    {
+      "name": "dsh-link-parse",
+      "title": "链接解析",
+      "description": {
+        "en": "Resolves shared links (Bilibili, Douyin, Xiaohongshu, Weibo, Zhihu, GitHub, generic) into title, author, body, cover and direct video URLs.",
+        "zh": "把聊天里的分享链接解析成标题、作者、正文、封面、视频直链，并支持下载到媒体目录。"
+      },
+      "homepage": "https://github.com/xfgil/dsh-link-parse#readme",
+      "repository": { "url": "https://github.com/xfgil/dsh-link-parse" },
+      "metadata": { "category": "tools", "keywords": ["link", "parse", "bilibili", "douyin"], "labels": [], "sortKeys": {} },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1793242843,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xfgil/dsh-link-parse",
+            "commit": "7d08540dfb9b0934fa4843c1096d098c371aa108"
+          },
+          "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
+        }
+      ]
+    }
+  ]
+}
