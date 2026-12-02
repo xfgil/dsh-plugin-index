@@ -5,16 +5,15 @@
     "zh": "xfgil 的 DSH 插件"
   },
   "description": {
-    "en": "Self-hosted DSH plugins by xfgil: on-demand proxy, loop guard, session clock, second opinion, hot reloader, link parsing.",
-    "zh": "xfgil 自用的 DSH 插件：按需代理、循环守卫、会话时钟、第二意见、热重载、链接解析。"
+    "en": "Self-hosted DeepSeek Harness plugins: on-demand proxy, soft loop guard, per-session clock, second opinion, hot reloader, link parsing.",
+    "zh": "xfgil 自用的 DeepSeek Harness 插件：按需代理、软性循环守卫、会话时钟、第二意见、热重载、链接解析。"
   },
   "metadata": {
     "categories": {
-      "tools": { "title": { "en": "Tools & Capabilities", "zh": "工具与能力" } },
       "network": { "title": { "en": "Network", "zh": "网络" } },
+      "tools": { "title": { "en": "Tools & Capabilities", "zh": "工具与能力" } },
       "session": { "title": { "en": "Sessions & Messages", "zh": "会话与消息" } },
-      "dev": { "title": { "en": "Development & Runtime", "zh": "开发与运行时" } },
-      "notify": { "title": { "en": "Notifications & Integrations", "zh": "通知与集成" } }
+      "dev": { "title": { "en": "Development & Runtime", "zh": "开发与运行时" } }
     },
     "labels": {},
     "sortKeys": {}
@@ -22,14 +21,14 @@
   "plugins": [
     {
       "name": "dsh-proxy-on-demand",
-      "title": "按需代理",
+      "title": { "en": "On-Demand Proxy", "zh": "按需代理" },
       "description": {
-        "en": "Spawns a mihomo core only when needed and shuts it down when idle; borrows an already-running local proxy instead of competing for its port.",
-        "zh": "需要时才拉起 mihomo 内核，空闲后自动关闭；本机已有代理在跑时直接借道，不抢端口。永不改 Windows 系统代理。"
+        "en": "Gives the agent a proxy that is there when needed and gone when not: spawns a mihomo core on first use, kills it after two idle minutes. Binds to 127.0.0.1 on port 7899 so it never fights FlClash for 7890, never writes the Windows system proxy, and borrows an already-running local proxy instead of starting a second core.",
+        "zh": "给 agent 一个随叫随到、用完就走的代理：第一次要用时自动下载并拉起 mihomo 内核，空闲两分钟自动关掉。内核只绑 127.0.0.1、端口用 7899，不跟 FlClash 抢 7890，一个字节都不写 Windows 系统代理；本机已开着代理时直接借道，一个进程都不起。"
       },
       "homepage": "https://github.com/xfgil/dsh-proxy-on-demand#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-proxy-on-demand" },
-      "metadata": { "category": "network", "keywords": ["proxy", "mihomo", "on-demand"], "labels": [], "sortKeys": {} },
+      "metadata": { "category": "network", "keywords": ["proxy", "mihomo", "clash", "on-demand"], "labels": [], "sortKeys": {} },
       "versions": [
         {
           "version": "0.2.0",
@@ -45,14 +44,14 @@
     },
     {
       "name": "@qzsecftb/dsh-loop-guard",
-      "title": "循环守卫",
+      "title": { "en": "Loop Guard", "zh": "循环守卫" },
       "description": {
-        "en": "Two brakes for a stuck agent loop: detect repeated failing actions and narrate long-running work.",
-        "zh": "同一个动作反复撞墙就停下来告诉你，长任务跑久了中间说一句进展。"
+        "en": "Notices when the agent is grinding against the same wall and says so — without blocking the call. Counts repeated targets (by file path or command, not by identical arguments, because rewritten scripts never fingerprint the same), identical calls, and consecutive failures; also speaks up when a long turn has gone quiet. Every reminder states up front that the call will not be blocked.",
+        "zh": "发现 agent 在同一个地方反复撞墙就提一句，但不拦调用。按**目标**计数（文件路径或命令，不是参数全等——改写循环时每版脚本内容都不同，参数指纹永远不同，目标却没变），另外数一模一样的调用、连续失败次数；长任务跑久了没人说话也会播报。每次提醒都先说清楚「不会拦你，判断权在你」。"
       },
       "homepage": "https://github.com/xfgil/dsh-loop-guard#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-loop-guard" },
-      "metadata": { "category": "tools", "keywords": ["loop", "guard", "stuck"], "labels": [], "sortKeys": {} },
+      "metadata": { "category": "tools", "keywords": ["loop", "guard", "stuck", "retry"], "labels": [], "sortKeys": {} },
       "versions": [
         {
           "version": "0.2.3",
@@ -68,22 +67,22 @@
     },
     {
       "name": "dsh-session-clock",
-      "title": "会话时钟",
+      "title": { "en": "Session Clock", "zh": "会话时钟" },
       "description": {
-        "en": "Per-session clock injection with durable idle-gap tracking, a companion to the built-in dsh-time-context.",
-        "zh": "按会话授时，并给出「距上次对话过去多久」，补上宿主 dsh-time-context 的缺口。"
+        "en": "Per-session clock injection with durable idle-gap tracking: tells the agent how long since the previous turn ended, since the last user message, and since any session was last active. A supplement to the built-in dsh-time-context, not a replacement — it can be switched on per session, and the timezone falls back to Beijing time instead of stalling when detection fails.",
+        "zh": "按会话授时，并给出「距上次对话过去多久」：上一轮什么时候结束的、上一条用户消息隔了多久、任何一个会话最后活跃在什么时候。定位是宿主内置 dsh-time-context 的补充而非替代——能按会话开关，时区检测不到时按北京时间来、不会因此停摆。"
       },
       "homepage": "https://github.com/xfgil/dsh-session-clock#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-session-clock" },
-      "metadata": { "category": "session", "keywords": ["time", "clock", "idle"], "labels": [], "sortKeys": {} },
+      "metadata": { "category": "session", "keywords": ["time", "clock", "idle", "timezone"], "labels": [], "sortKeys": {} },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1792383733,
+          "version": "0.1.2",
+          "publishTimestamp": 1796188937,
           "source": {
             "type": "git",
             "url": "https://github.com/xfgil/dsh-session-clock",
-            "commit": "7d22e0cf49945fdc360508b31962938800f67c6d"
+            "commit": "6b76fb788e808cb064d84eed02b7848cd3b835e5"
           },
           "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
         }
@@ -91,22 +90,22 @@
     },
     {
       "name": "dsh-second-opinion",
-      "title": "第二意见",
+      "title": { "en": "Second Opinion", "zh": "第二意见" },
       "description": {
-        "en": "Hands a stuck question to an independent advisor session and returns the plan inline as a tool result.",
-        "zh": "会话卡住时，把问题交给独立的顾问会话单独想，方案作为工具结果直接回到求助方手里。"
+        "en": "Hands a stuck question to an independent advisor session and waits for it inline, so the plan comes back as a tool result — no waking an idle session, no speaking as the user. Each caller session gets its own advisor, created and reused automatically. The advisor can also look back: advisor_watch reads what the caller is doing without interrupting it, and advisor_note leaves a message the caller reads on its next call.",
+        "zh": "卡住时把问题交给独立的顾问会话，在工具调用里同步等它答完，方案作为工具结果直接回来——不唤醒闲置会话，也不冒充用户发言。每个求助会话有自己专属的顾问，自动创建和复用。反方向也通：顾问能用 advisor_watch 只读地看看主会话在干什么（不打断），用 advisor_note 留张便条，主会话下次调用时读到。"
       },
       "homepage": "https://github.com/xfgil/dsh-second-opinion#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-second-opinion" },
-      "metadata": { "category": "tools", "keywords": ["advisor", "second-opinion", "stuck"], "labels": [], "sortKeys": {} },
+      "metadata": { "category": "tools", "keywords": ["advisor", "second-opinion", "cross-session", "stuck"], "labels": [], "sortKeys": {} },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1792117284,
+          "version": "0.1.1",
+          "publishTimestamp": 1796188946,
           "source": {
             "type": "git",
             "url": "https://github.com/xfgil/dsh-second-opinion",
-            "commit": "8674d324714a0f5125000e17e09f6a7f20492538"
+            "commit": "6f5f4a2117433370131c5529ed88aae6a2392582"
           },
           "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
         }
@@ -114,22 +113,22 @@
     },
     {
       "name": "dsh-hot-reloader",
-      "title": "热重载器",
+      "title": { "en": "Hot Reloader", "zh": "热重载器" },
       "description": {
-        "en": "Hot-reload DSH plugin source without restarting the harness.",
-        "zh": "改完插件源码即刻生效，无需重启 DSH，补上内置 dsh-hmr 覆盖不到的第三方插件。"
+        "en": "Hot-reloads plugin source so an edit takes effect without restarting the harness. Covers the gap the built-in dsh-hmr leaves open: it excludes node_modules, which is exactly where third-party plugins live. Rebuild failures roll back to the previously working version instead of leaving the plugin half-loaded.",
+        "zh": "改完插件源码即刻生效，不用重启 DSH。补的是宿主内置 dsh-hmr 没覆盖到的那块：它排除 node_modules，而第三方插件恰恰装在那里。重建失败会回滚到上一个可用版本，不会把插件留在半加载的状态。"
       },
       "homepage": "https://github.com/xfgil/dsh-hot-reloader#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-hot-reloader" },
       "metadata": { "category": "dev", "keywords": ["hot-reload", "hmr", "development"], "labels": [], "sortKeys": {} },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1792117292,
+          "version": "0.1.1",
+          "publishTimestamp": 1796188953,
           "source": {
             "type": "git",
             "url": "https://github.com/xfgil/dsh-hot-reloader",
-            "commit": "3064f1e43676380b6b80238c6b27a3810b05f9ff"
+            "commit": "16d5fb6b0118d27d912eebef78bcd71966ac711b"
           },
           "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
         }
@@ -137,22 +136,22 @@
     },
     {
       "name": "dsh-link-parse",
-      "title": "链接解析",
+      "title": { "en": "Link Parse", "zh": "链接解析" },
       "description": {
-        "en": "Resolves shared links (Bilibili, Douyin, Xiaohongshu, Weibo, Zhihu, GitHub, generic) into title, author, body, cover and direct video URLs.",
-        "zh": "把聊天里的分享链接解析成标题、作者、正文、封面、视频直链，并支持下载到媒体目录。"
+        "en": "Turns a shared link into content the model can actually see: title, author, body, cover, image galleries and direct video URLs. Bilibili (including b23.tv), Douyin, Xiaoheihe and GitHub have native parsers; everything else falls back to OpenGraph. Image posts get their first few images downloaded locally, because read_image only takes a local path.",
+        "zh": "把聊天里丢过来的链接解析成模型真能看见的内容：标题、作者、正文、封面、图集、视频直链。B 站（含 b23.tv）、抖音、小黑盒、GitHub 有原生解析器，其余站点退回 OpenGraph 至少给标题和封面。图文帖的前几张图会自动下到本地——read_image 只吃本地路径，光有 URL 是看不见图的。"
       },
       "homepage": "https://github.com/xfgil/dsh-link-parse#readme",
       "repository": { "url": "https://github.com/xfgil/dsh-link-parse" },
-      "metadata": { "category": "tools", "keywords": ["link", "parse", "bilibili", "douyin"], "labels": [], "sortKeys": {} },
+      "metadata": { "category": "tools", "keywords": ["link", "parse", "bilibili", "douyin", "opengraph"], "labels": [], "sortKeys": {} },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1793242843,
+          "version": "0.1.1",
+          "publishTimestamp": 1796188961,
           "source": {
             "type": "git",
             "url": "https://github.com/xfgil/dsh-link-parse",
-            "commit": "7d08540dfb9b0934fa4843c1096d098c371aa108"
+            "commit": "3a2eb078cd8403cec31e76ef459608bef63b8486"
           },
           "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0-0" }
         }
