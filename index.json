@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "dsh-loop-guard",
+      "name": "@qzsecftb/dsh-loop-guard",
       "title": "循环守卫",
       "description": {
         "en": "Two brakes for a stuck agent loop: detect repeated failing actions and narrate long-running work.",
